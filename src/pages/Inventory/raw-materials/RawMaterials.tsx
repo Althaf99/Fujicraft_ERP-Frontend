@@ -75,9 +75,9 @@ const RawMaterials: React.FC = () => {
   const handleUpdate = (row: any) => {
     setEditItem(row);
     setTypeId(row.RawMaterialTypeId?.toString() || '');
-    setColorId(row.ColorId?.toString() || '');
-    setVendorId(row.VendorId?.toString() || '');
-    setBrandId(row.BrandId?.toString() || '');
+    setColorId(row.RawMaterialColorId?.toString() || '');
+    setVendorId(row.RawMaterialVendorId?.toString() || '');
+    setBrandId(row.RawMaterialBrandId?.toString() || '');
     setWeight(row.weight?.toString() || '');
     setMaterialCode(row.materialCode || '');
     setAddStorageDialogOpen(true);
@@ -120,9 +120,9 @@ const RawMaterials: React.FC = () => {
         // Update existing item
         await updateRawMaterial(editItem.id, {
           RawMaterialTypeId: typeId,
-          ColorId: colorId,
-          VendorId: vendorId,
-          BrandId: brandId,
+          RawMaterialColorId: colorId,
+          RawMaterialVendorId: vendorId,
+          RawMaterialBrandId: brandId,
           weight: parseFloat(weight),
           materialCode,
         });
@@ -131,30 +131,11 @@ const RawMaterials: React.FC = () => {
         const updatedItems = await fetchRawMaterials();
         setItems(updatedItems);
       } else {
-        // Add new or update by attribute
-        const existing = items.find(
-          item =>
-            String(item.RawMaterialTypeId) === String(typeId) &&
-            String(item.ColorId) === String(colorId) &&
-            String(item.VendorId) === String(vendorId) &&
-            String(item.BrandId) === String(brandId)
-        );
-        if (existing) {
-          await updateRawMaterialByAttribute({
-            RawMaterialTypeId: typeId,
-            ColorId: colorId,
-            VendorId: vendorId,
-            BrandId: brandId,
-            weight: parseFloat(weight)
-          });
-          const updatedItems = await fetchRawMaterials();
-          setItems(updatedItems);
-        } else {
           const newItem = await addRawMaterial({
             RawMaterialTypeId: typeId,
-            ColorId: colorId,
-            VendorId: vendorId,
-            BrandId: brandId,
+            RawMaterialColorId: colorId,
+            RawMaterialVendorId: vendorId,
+            RawMaterialBrandId: brandId,
             weight: parseFloat(weight),
             materialCode,
           });
@@ -168,7 +149,6 @@ const RawMaterials: React.FC = () => {
       setWeight('');
       setMaterialCode('');
       setAddStorageDialogOpen(false);
-    }
   };
 
   return (
@@ -271,9 +251,9 @@ const RawMaterials: React.FC = () => {
           data={items.map(item => ({
             id: item.id,
             RawMaterialType: types.find(t => t.id === item.RawMaterialTypeId)?.name || '',
-            Color: colors.find(c => c.id === item.ColorId)?.name || '',
-            Vendor: vendors.find(v => v.id === item.VendorId)?.name || '',
-            Brand: brands.find(b => b.id === item.BrandId)?.name || '',
+            Color: colors.find(c => c.id === item.RawMaterialColorId)?.name || '',
+            Vendor: vendors.find(v => v.id === item.RawMaterialVendorId)?.name || '',
+            Brand: brands.find(b => b.id === item.RawMaterialBrandId)?.name || '',
             weight: item.weight,
             materialCode: item.materialCode,
             _original: item,
