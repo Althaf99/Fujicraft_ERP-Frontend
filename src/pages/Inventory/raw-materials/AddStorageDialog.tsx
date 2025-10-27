@@ -33,7 +33,16 @@ const AddStorageDialog: React.FC<AddStorageDialogProps> = ({
         <select
           value={typeId}
           onChange={e => setTypeId(e.target.value)}
-          style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #ccc', marginTop: 4 }}
+          style={{
+            width: '100%',
+            padding: '8px',
+            border: '1px solid #ccc',
+            borderRadius: '4px',
+            backgroundColor: '#fff',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            zIndex: 1000, // Ensure dropdown is above other elements
+            marginTop: 4
+          }}
         >
           <option value="">Select type</option>
           {types.map((opt: any) => (
@@ -46,7 +55,16 @@ const AddStorageDialog: React.FC<AddStorageDialogProps> = ({
         <select
           value={colorId}
           onChange={e => setColorId(e.target.value)}
-          style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #ccc', marginTop: 4 }}
+          style={{
+            width: '100%',
+            padding: '8px',
+            border: '1px solid #ccc',
+            borderRadius: '4px',
+            backgroundColor: '#fff',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            zIndex: 1000, // Ensure dropdown is above other elements
+            marginTop: 4
+          }}
         >
           <option value="">Select color</option>
           {colors.map((opt: any) => (
@@ -59,7 +77,16 @@ const AddStorageDialog: React.FC<AddStorageDialogProps> = ({
         <select
           value={vendorId}
           onChange={e => setVendorId(e.target.value)}
-          style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #ccc', marginTop: 4 }}
+          style={{
+            width: '100%',
+            padding: '8px',
+            border: '1px solid #ccc',
+            borderRadius: '4px',
+            backgroundColor: '#fff',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            zIndex: 1000, // Ensure dropdown is above other elements
+            marginTop: 4
+          }}
         >
           <option value="">Select vendor</option>
           {vendors.map((opt: any) => (
@@ -72,7 +99,16 @@ const AddStorageDialog: React.FC<AddStorageDialogProps> = ({
         <select
           value={brandId}
           onChange={e => setBrandId(e.target.value)}
-          style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #ccc', marginTop: 4 }}
+          style={{
+            width: '100%',
+            padding: '8px',
+            border: '1px solid #ccc',
+            borderRadius: '4px',
+            backgroundColor: '#fff',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            zIndex: 1000, // Ensure dropdown is above other elements
+            marginTop: 4
+          }}
         >
           <option value="">Select brand</option>
           {brands.map((opt: any) => (

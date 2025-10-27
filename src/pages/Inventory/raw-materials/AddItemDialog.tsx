@@ -43,7 +43,15 @@ const AddItemDialog: React.FC<AddItemDialogProps> = ({
         <select
           value={category}
           onChange={e => setCategory(e.target.value)}
-          style={{ width: '100%', padding: 8, borderRadius: 6, border: '1px solid #ccc', marginTop: 4 }}
+          style={{
+            width: '100%',
+            padding: '8px',
+            border: '1px solid #ccc',
+            borderRadius: '4px',
+            backgroundColor: '#fff',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+            zIndex: 1000, // Ensure dropdown is above other elements
+          }}
         >
           <option value="">Select category</option>
           <option value="materialType">Material Type</option>
