@@ -79,7 +79,6 @@ const RawMaterials: React.FC = () => {
     setVendorId(row.VendorId?.toString() || '');
     setBrandId(row.BrandId?.toString() || '');
     setWeight(row.weight?.toString() || '');
-    setMaterialCode(row.materialCode || '');
     setAddStorageDialogOpen(true);
   };
 
@@ -119,12 +118,11 @@ const RawMaterials: React.FC = () => {
       if (editItem) {
         // Update existing item
         await updateRawMaterial(editItem.id, {
-          RawMaterialTypeId: typeId,
-          ColorId: colorId,
-          VendorId: vendorId,
-          BrandId: brandId,
+          rawMaterialTypeId: typeId,
+          rawMaterialColorId: colorId,
+          rawMaterialVendorId: vendorId,
+          rawMaterialBrandId: brandId,
           weight: parseFloat(weight),
-          materialCode,
         });
         setEditItem(null);
         // Fetch latest items from backend
@@ -141,22 +139,22 @@ const RawMaterials: React.FC = () => {
         );
         if (existing) {
           await updateRawMaterialByAttribute({
-            RawMaterialTypeId: typeId,
-            ColorId: colorId,
-            VendorId: vendorId,
-            BrandId: brandId,
-            weight: parseFloat(weight)
+            rawMaterialTypeId: typeId,
+            rawMaterialColorId: colorId,
+            rawMaterialVendorId: vendorId,
+            rawMaterialBrandId: brandId,
+            weight: parseFloat(weight),
+
           });
           const updatedItems = await fetchRawMaterials();
           setItems(updatedItems);
         } else {
           const newItem = await addRawMaterial({
-            RawMaterialTypeId: typeId,
-            ColorId: colorId,
-            VendorId: vendorId,
-            BrandId: brandId,
+            rawMaterialTypeId: typeId,
+            rawMaterialColorId: colorId,
+            rawMaterialVendorId: vendorId,
+            rawMaterialBrandId: brandId,
             weight: parseFloat(weight),
-            materialCode,
           });
           setItems([...items, newItem]);
         }
@@ -270,10 +268,10 @@ const RawMaterials: React.FC = () => {
           ]}
           data={items.map(item => ({
             id: item.id,
-            RawMaterialType: types.find(t => t.id === item.RawMaterialTypeId)?.name || '',
-            Color: colors.find(c => c.id === item.ColorId)?.name || '',
-            Vendor: vendors.find(v => v.id === item.VendorId)?.name || '',
-            Brand: brands.find(b => b.id === item.BrandId)?.name || '',
+            RawMaterialType: types.find(t => t.id === item.rawMaterialTypeId)?.name || '',
+            Color: colors.find(c => c.id === item.rawMaterialColorId)?.name || '',
+            Vendor: vendors.find(v => v.id === item.rawMaterialVendorId)?.name || '',
+            Brand: brands.find(b => b.id === item.rawMaterialBrandId)?.name || '',
             weight: item.weight,
             materialCode: item.materialCode,
             _original: item,

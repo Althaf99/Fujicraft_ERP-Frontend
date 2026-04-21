@@ -14,10 +14,8 @@ interface AddItemDialogProps {
   setVendorContact: (v: string) => void;
   vendorAddress: string;
   setVendorAddress: (v: string) => void;
-  brandCode: string;
-  setBrandCode: (v: string) => void;
-  brandCountry: string;
-  setBrandCountry: (v: string) => void;
+  colorCode: string;
+  setColorCode: (v: string) => void;
   onSave: () => void;
   vendors: { id: string; name: string }[];
   selectedVendorId: string;
@@ -27,7 +25,7 @@ interface AddItemDialogProps {
 const AddItemDialog: React.FC<AddItemDialogProps> = ({
   open, onClose, category, setCategory, itemValue, setItemValue,
   vendorContact, setVendorContact, vendorAddress, setVendorAddress,
-  brandCode, setBrandCode, onSave,
+  colorCode, setColorCode, onSave,
   vendors, selectedVendorId, setSelectedVendorId
 }) => {
   return (
@@ -56,7 +54,7 @@ const AddItemDialog: React.FC<AddItemDialogProps> = ({
           {category === 'color' && (
             <>
               <Input label="Color" value={itemValue} onChange={e => setItemValue(e.target.value)} required />
-              <Input label="Color Code" value={brandCode} onChange={e => setBrandCode(e.target.value)} required />
+              <Input label="Color Code" value={colorCode} onChange={e => setColorCode(e.target.value)} required />
               <Select
                 label="Vendor"
                 value={selectedVendorId}

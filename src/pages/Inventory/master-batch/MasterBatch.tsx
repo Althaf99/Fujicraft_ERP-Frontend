@@ -8,41 +8,20 @@ import {
   fetchMasterBatchColors,
   addMasterBatchColor,
   fetchMasterBatchInventory,
-  addMasterBatchInventory,addVendor
+  addMasterBatchInventory,
+  addMasterBatchVendors,
+  fetchMasterBatchVendors
 } from './api';
 
-interface Color {
-  id: string;
-  name: string;
-}
-interface Code {
-  id: string;
-  code: string;
-  colorId: string;
-  vendor: string;
-  address: string;
-  contact: string;
-}
-interface Inventory {
-  id: string;
-  colorId: string;
-  codeId: string;
-  weight: number;
-}
-
-
 const MasterBatch: React.FC = () => {
-  // Dialog states
   const [addItemDialogOpen, setAddItemDialogOpen] = useState(false);
   const [addStorageDialogOpen, setAddStorageDialogOpen] = useState(false);
 
-  // Add item dialog fields
   const [category, setCategory] = useState('');
   const [itemValue, setItemValue] = useState('');
   const [vendorContact, setVendorContact] = useState('');
   const [vendorAddress, setVendorAddress] = useState('');
-  const [brandCode, setBrandCode] = useState('');
-  const [brandCountry, setBrandCountry] = useState('');
+  const [colorCode, setColorCode] = useState('');
   const [vendors, setVendors] = useState<{ id: string; name: string }[]>([]);
   const [selectedVendorId, setSelectedVendorId] = useState('');
 
@@ -56,15 +35,23 @@ const MasterBatch: React.FC = () => {
 
   // Data lists
   const [colors, setColors] = useState<any[]>([]);
-  // codes are not used in new UI, but kept for DataTable mapping
-  const [codes, setCodes] = useState<any[]>([]);
   const [items, setItems] = useState<any[]>([]);
 
   useEffect(() => {
     fetchMasterBatchColors().then(setColors);
     fetchMasterBatchInventory().then(setItems);
-  
+    fetchMasterBatchVendors().then(setVendors);
   }, []);
+
+  // Automatically set selectedVendorId when codeId changes
+  useEffect(() => {
+    if (codeId) {
+      const colorObj = colors.find((c: any) => c.code === codeId);
+      if (colorObj && colorObj.vendorId) {
+        setSelectedVendorId(colorObj.vendorId);
+      }
+    }
+  }, [codeId, colors]);
 
   // Delete handler
   const handleDelete = async (row: any) => {
@@ -88,34 +75,32 @@ const MasterBatch: React.FC = () => {
     if (category === 'vendor') {
       if (!itemValue || !vendorContact || !vendorAddress) return;
       // Save vendor to backend
-      const newVendor = await addVendor({ name: itemValue, contact: vendorContact, address: vendorAddress });
+      const newVendor = await addMasterBatchVendors({ name: itemValue, contact: vendorContact, address: vendorAddress });
       setVendors([...vendors, newVendor]);
     } else if (category === 'color') {
-      if (!itemValue || !brandCode || !selectedVendorId) return;
-      added = await addMasterBatchColor({ name: itemValue, code: brandCode, vendorId: selectedVendorId });
+      if (!itemValue || !colorCode || !selectedVendorId) return;
+      added = await addMasterBatchColor({ name: itemValue, code: colorCode, vendorId: selectedVendorId });
       setColors([...colors, added]);
     }
     setCategory('');
     setItemValue('');
     setVendorContact('');
     setVendorAddress('');
-    setBrandCode('');
-    setBrandCountry('');
+    setColorCode('');
     setSelectedVendorId('');
   };
 
   // Add storage handler
   const handleAddStorage = async () => {
-    if (colorId && brandCode && selectedVendorId && weight) {
+      console.log({ colorId, codeId, selectedVendorId, weight });
+    if (colorId && codeId && selectedVendorId && weight) {
       if (editItem) {
-        // Update existing item (TODO: implement update API)
         setEditItem(null);
-        // Fetch latest items from backend
         const updatedItems = await fetchMasterBatchInventory();
         setItems(updatedItems);
       } else {
         // Add new
-        const newItem = await addMasterBatchInventory({ colorId, code: brandCode, vendorId: selectedVendorId, weight: parseFloat(weight) });
+        const newItem = await addMasterBatchInventory({ colorId, code: codeId, vendorId: selectedVendorId, weight: parseFloat(weight) });
         setItems([...items, newItem]);
       }
       setColorId('');
@@ -175,10 +160,8 @@ const MasterBatch: React.FC = () => {
         setVendorContact={setVendorContact}
         vendorAddress={vendorAddress}
         setVendorAddress={setVendorAddress}
-        brandCode={brandCode}
-        setBrandCode={setBrandCode}
-        brandCountry={brandCountry}
-        setBrandCountry={setBrandCountry}
+        colorCode={colorCode}
+        setColorCode={setColorCode}
         onSave={handleAddItem}
         vendors={vendors}
         selectedVendorId={selectedVendorId}
@@ -196,7 +179,6 @@ const MasterBatch: React.FC = () => {
           setWeight('');
         }}
         colors={colors}
-        codes={codes}
         colorId={colorId}
         setColorId={setColorId}
         codeId={codeId}
@@ -217,7 +199,7 @@ const MasterBatch: React.FC = () => {
           data={items.map(item => ({
             id: item.id,
             Color: colors.find((c: any) => c.id === item.colorId)?.name || '',
-            Code: codes.find((c: any) => c.id === item.codeId)?.code || '',
+            // Code: codes.find((c: any) => c.id === item.codeId)?.code || '',
             weight: item.weight,
             _original: item,
           }))}
